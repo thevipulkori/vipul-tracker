@@ -1,0 +1,53 @@
+﻿# Environment files and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Expo
+.expo/
+**/.expo/
+dist/
+web-build/
+
+# Build outputs
+coverage/
+**/android/.gradle/
+**/android/app/build/
+**/ios/Pods/
+**/ios/build/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Android signing keys - never upload
+**/debug.keystore
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+
+# Local Postman workspace files
+.postman/
+postman/
+
+# Temporarily exclude password reset utility
+Backend/resetPassword.js
