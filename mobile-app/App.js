@@ -36,7 +36,7 @@ import {
 const MAP_STYLE = 'https://tiles.openfreemap.org/styles/liberty';
 const DEFAULT_CENTER = [75.8577, 22.7196];
 // Backend connection for Android emulator
-const API_BASE_URL = 'http://10.0.2.2:5000/api';
+const API_BASE_URL = 'https://vipul-tracker-api.onrender.com/api';
 
 // Secure login storage
 const AUTH_TOKEN_KEY = 'vipul_tracker_auth_token';

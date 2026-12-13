@@ -10,9 +10,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-
-const API_URL = 'http://10.0.2.2:5000/api/auth';
-
+const API_URL = 'https://vipul-tracker-api.onrender.com/api/auth';
 export default function AuthScreen({ onAuthenticated }) {
   const [isSignup, setIsSignup] = useState(false);
   const [fullName, setFullName] = useState('');
