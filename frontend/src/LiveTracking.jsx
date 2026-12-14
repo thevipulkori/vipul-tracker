@@ -100,6 +100,8 @@ function LiveTracking() {
 
   const selectedPosition =
     selectedShare?.location &&
+    selectedShare.location.latitude != null &&
+    selectedShare.location.longitude != null &&
     Number.isFinite(Number(selectedShare.location.latitude)) &&
     Number.isFinite(Number(selectedShare.location.longitude))
       ? [
@@ -180,13 +182,15 @@ function LiveTracking() {
                   <>
                     <span>
                       Speed:{" "}
-                      {Number.isFinite(Number(selectedShare.location.speed))
+                      {selectedShare.location.speed != null &&
+                      Number.isFinite(Number(selectedShare.location.speed))
                         ? `${(Number(selectedShare.location.speed) * 3.6).toFixed(1)} km/h`
                         : "Unavailable"}
                     </span>
                     <span>
                       GPS accuracy:{" "}
-                      {Number.isFinite(Number(selectedShare.location.accuracy))
+                      {selectedShare.location.accuracy != null &&
+                      Number.isFinite(Number(selectedShare.location.accuracy))
                         ? `${Number(selectedShare.location.accuracy).toFixed(0)} m`
                         : "Unavailable"}
                     </span>
@@ -216,6 +220,8 @@ function LiveTracking() {
                   const location = share.location;
                   if (
                     !location ||
+                    location.latitude == null ||
+                    location.longitude == null ||
                     !Number.isFinite(Number(location.latitude)) ||
                     !Number.isFinite(Number(location.longitude))
                   ) {
