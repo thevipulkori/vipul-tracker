@@ -2,6 +2,9 @@
 import { useEffect, useState } from "react";
 import LiveTracking from "./LiveTracking";
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
+
 function Dashboard({ onLogout }) {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -21,7 +24,7 @@ function Dashboard({ onLogout }) {
         }
 
         const response = await fetch(
-          "http://localhost:5000/api/admin/users",
+          `${API_BASE_URL}/admin/users`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
