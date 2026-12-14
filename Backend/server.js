@@ -19,13 +19,28 @@ const app = express();
 // Make Socket.IO available to API routes
 
 
+// Allow the local Vite app and the deployed frontend URL.
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.FRONTEND_URL,
+].filter(Boolean);
+
+const corsOptions = {
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error("This frontend origin is not allowed by CORS."));
+  },
+};
+
 // Create HTTP server
 const server = http.createServer(app);
 
 // Initialize Socket.IO
 const io = new Server(server, {
   cors: {
-    origin: "http://localhost:5173",
+    origin: allowedOrigins,
     methods: ["GET", "POST"],
   },
 });
@@ -33,9 +48,7 @@ const io = new Server(server, {
 app.set("io", io);
 
 // Middleware
-app.use(cors({
-  origin: "http://localhost:5173",
-}));
+app.use(cors(corsOptions));
 
 app.use(express.json());
 
