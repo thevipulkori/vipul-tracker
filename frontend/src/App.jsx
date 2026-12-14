@@ -1,23 +1,21 @@
-
 import { useState, useCallback } from "react";
 import Dashboard from "./Dashboard";
 import "./App.css";
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
+
 function App() {
   const [isLogin, setIsLogin] = useState(true);
-
   const [isAuthenticated, setIsAuthenticated] = useState(
     !!localStorage.getItem("token")
   );
-
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // LOGOUT FUNCTION
   const handleLogout = useCallback(() => {
     localStorage.removeItem("token");
     setIsAuthenticated(false);
@@ -25,33 +23,24 @@ function App() {
     setPassword("");
   }, []);
 
-  // LOGIN AND SIGNUP FUNCTION
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     setMessage("");
     setLoading(true);
 
     try {
       const endpoint = isLogin ? "login" : "signup";
-
-      const response = await fetch(
-        `http://localhost:5000/api/auth/${endpoint}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            fullName: fullName.trim(),
-            email: email.trim().toLowerCase(),
-            password,
-          }),
-        }
-      );
+      const response = await fetch(`${API_BASE_URL}/auth/${endpoint}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: fullName.trim(),
+          email: email.trim().toLowerCase(),
+          password,
+        }),
+      });
 
       const data = await response.json();
-
       if (!response.ok) {
         throw new Error(data.message || "Something went wrong");
       }
@@ -60,18 +49,15 @@ function App() {
         if (!data.token) {
           throw new Error("Login response did not contain a token.");
         }
-
         localStorage.setItem("token", data.token);
         setIsAuthenticated(true);
       } else {
         setMessage("Signup successful! You can now login.");
-
         setIsLogin(true);
         setFullName("");
         setEmail("");
         setPassword("");
       }
-
     } catch (error) {
       setMessage(error.message);
     } finally {
@@ -79,26 +65,19 @@ function App() {
     }
   };
 
-  // SHOW DASHBOARD AFTER LOGIN
   if (isAuthenticated) {
     return <Dashboard onLogout={handleLogout} />;
   }
 
-  // SHOW LOGIN / SIGNUP PAGE
   return (
     <div className="auth-container">
       <div className="auth-card">
-
         <h1>Welcome {isLogin ? "Back!" : "!"}</h1>
-
         <p className="subtitle">
-          {isLogin
-            ? "Login to your account"
-            : "Create your new account"}
+          {isLogin ? "Login to your account" : "Create your new account"}
         </p>
 
         <form onSubmit={handleSubmit}>
-
           {!isLogin && (
             <input
               type="text"
@@ -108,7 +87,6 @@ function App() {
               required
             />
           )}
-
           <input
             type="email"
             placeholder="Email Address"
@@ -116,7 +94,6 @@ function App() {
             onChange={(e) => setEmail(e.target.value)}
             required
           />
-
           <input
             type="password"
             placeholder="Password"
@@ -125,26 +102,15 @@ function App() {
             required
             minLength={6}
           />
-
           <button type="submit" disabled={loading}>
-            {loading
-              ? "Please wait..."
-              : isLogin
-              ? "Login"
-              : "Sign Up"}
+            {loading ? "Please wait..." : isLogin ? "Login" : "Sign Up"}
           </button>
-
         </form>
 
-        {message && (
-          <p className="message">{message}</p>
-        )}
+        {message && <p className="message">{message}</p>}
 
         <p className="toggle-text">
-          {isLogin
-            ? "Don't have an account?"
-            : "Already have an account?"}
-
+          {isLogin ? "Don't have an account?" : "Already have an account?"}
           <span
             onClick={() => {
               setIsLogin(!isLogin);
@@ -154,7 +120,6 @@ function App() {
             {isLogin ? " Sign Up" : " Login"}
           </span>
         </p>
-
       </div>
     </div>
   );
