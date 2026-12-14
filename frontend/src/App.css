@@ -1006,3 +1006,189 @@ button {
     flex-direction: column;
   }
 }
+
+
+/* CONSENT-BASED ADMIN LIVE TRACKING */
+.tracking-section {
+  margin-top: 28px;
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #e8eaf0;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(16,27,50,.035);
+}
+.tracking-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+.tracking-heading h2 {
+  color: #101b32;
+  font-family: 'Manrope', sans-serif;
+  font-size: 22px;
+}
+.tracking-heading p {
+  margin-top: 8px;
+  color: #778196;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.tracking-heading button {
+  padding: 11px 16px;
+  border: 1px solid #c6a96b;
+  border-radius: 8px;
+  background: #101b32;
+  color: #fff;
+  white-space: nowrap;
+}
+.tracking-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+  padding: 15px 18px;
+  background: #f7f8fb;
+  border: 1px solid #e8eaf0;
+  border-radius: 10px;
+  color: #64748b;
+  font-size: 12px;
+}
+.tracking-summary strong {
+  color: #16845a;
+  font-size: 24px;
+}
+.tracking-summary small {
+  margin-left: auto;
+  color: #8993a4;
+}
+.live-tracking-layout {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.75fr) minmax(0, 2fr);
+  gap: 18px;
+  min-height: 520px;
+}
+.live-user-list,
+.live-map-panel {
+  min-width: 0;
+}
+.live-user-list h3 {
+  margin: 0 0 12px;
+  color: #18243a;
+  font-size: 14px;
+}
+.live-user-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 9px;
+  border: 1px solid #e8eaf0;
+  border-radius: 10px;
+  background: #fff;
+  text-align: left;
+}
+.live-user-card.selected {
+  border-color: #c6a96b;
+  background: #fbf9f4;
+}
+.live-user-avatar {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #f3ead7;
+  color: #92733c;
+  font-weight: 800;
+}
+.live-user-details {
+  min-width: 0;
+  flex: 1;
+}
+.live-user-details strong,
+.live-user-details small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.live-user-details strong {
+  color: #26344d;
+  font-size: 12px;
+}
+.live-user-details small {
+  margin-top: 4px;
+  color: #8791a3;
+  font-size: 10px;
+}
+.live-status-dot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #22a06b;
+}
+.selected-user-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  border: 1px solid #e8eaf0;
+  border-radius: 10px;
+  background: #f8f9fb;
+  color: #64748b;
+  font-size: 11px;
+}
+.selected-user-info strong {
+  width: 100%;
+  color: #101b32;
+  font-size: 14px;
+}
+.selected-user-info span {
+  overflow-wrap: anywhere;
+}
+.admin-live-map {
+  height: 430px;
+  overflow: hidden;
+  border: 1px solid #e1e5ec;
+  border-radius: 12px;
+}
+.admin-live-map .leaflet-container {
+  height: 100%;
+  width: 100%;
+  z-index: 1;
+}
+@media (max-width: 900px) {
+  .live-tracking-layout {
+    grid-template-columns: 1fr;
+  }
+  .live-user-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+  }
+  .live-user-list h3 {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 600px) {
+  .tracking-section {
+    padding: 16px 12px;
+  }
+  .tracking-heading {
+    flex-direction: column;
+  }
+  .tracking-heading button {
+    width: 100%;
+  }
+  .tracking-summary small {
+    width: 100%;
+    margin-left: 0;
+  }
+  .admin-live-map {
+    height: 350px;
+  }
+}
